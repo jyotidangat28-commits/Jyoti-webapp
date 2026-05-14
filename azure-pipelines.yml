@@ -10,10 +10,9 @@ pool:
   vmImage: ubuntu-latest
 
 steps:
-- script: echo "Building application..."
-  displayName: 'Build Step'
-
-- task: PublishBuildArtifacts@1
+- task: AzureStaticWebApp@0
   inputs:
-    pathToPublish: '$(Build.SourcesDirectory)'
-    artifactName: 'drop'
+    app_location: '/'
+    output_location: '/'
+    skip_app_build: true
+    azure_static_web_apps_api_token: $(deployment_token)
